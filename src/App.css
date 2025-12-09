@@ -1,0 +1,25 @@
+.app-container {
+  width: 100%;
+  max-width: 480px;
+  /* Optimal reading width for a calendar widget */
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Responsiveness for very small columns */
+@media (max-width: 350px) {
+  :root {
+    --space-md: 12px;
+  }
+
+  .day-number {
+    width: 24px;
+    height: 24px;
+    font-size: 0.85rem;
+  }
+
+  .calendar-title {
+    font-size: 1.2rem;
+  }
+}

@@ -1,0 +1,98 @@
+.calendar-grid {
+    width: 100%;
+    background: var(--bg-surface);
+    border-radius: var(--radius-lg);
+    padding: var(--space-md);
+    box-shadow: var(--shadow-md);
+    border: 1px solid var(--border-color);
+    animation: fadeIn 0.4s ease-out;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.weekdays-row {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    margin-bottom: var(--space-sm);
+}
+
+.weekday-label {
+    text-align: center;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding-bottom: var(--space-xs);
+}
+
+.days-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: var(--space-xs);
+}
+
+.day-cell {
+    aspect-ratio: 1;
+    /* Square cells */
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+    padding: var(--space-xs);
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+}
+
+.day-cell:hover {
+    background-color: var(--bg-app);
+    transform: scale(1.05);
+    box-shadow: var(--shadow-sm);
+    z-index: 1;
+}
+
+.day-cell.prev,
+.day-cell.next {
+    color: var(--text-light);
+    /* Lighter text for other months */
+    opacity: 0.6;
+}
+
+.day-cell.current {
+    color: var(--text-main);
+    font-weight: 500;
+}
+
+.day-number {
+    font-size: 0.95rem;
+    z-index: 2;
+    width: 28px;
+    height: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+}
+
+.day-cell.is-today .day-number {
+    background-color: var(--primary);
+    color: white;
+    font-weight: 700;
+    box-shadow: 0 2px 8px rgba(var(--primary-h), var(--primary-s), 50%, 0.4);
+}
+
+/* Glassmorphism effect for today cell background if desired, 
+   but for now we just highlight the number circle for cleaner look */
